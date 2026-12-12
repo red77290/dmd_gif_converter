@@ -32,6 +32,17 @@ from src.engine.conversion.core import (
     resolve_panorama_scroll_axis,
 )
 from src.engine.conversion.ffmpeg_utils import get_metadata
+from src.engine.conversion.marquee_renderer import (
+    MarqueeFitStrategy,
+    MarqueeRenderConfig,
+    RenderedMarqueeResult,
+    ScrollStyle,
+    choose_auto_marquee_mode,
+    is_valid_marquee_binary,
+    render_marquee_bytes,
+    render_marquee_file,
+    render_static_marquee_png_bytes,
+)
 from src.engine.conversion.quality import evaluate_gif_quality, load_score_sidecar
 
 logger = logging.getLogger(__name__)
@@ -884,4 +895,24 @@ class DmdMediaProcessor:
             quality_score=quality_score,
             selected_start_s=0.0,
             selected_end_s=actual_duration_s,
+        )
+
+    def process_marquee(
+        self,
+        input_image: Path | str | bytes,
+        output_dir: Optional[Path | str] = None,
+        config: Optional[MarqueeRenderConfig] = None,
+        stem: Optional[str] = None,
+        prefer_scroll_for_poster: bool = False,
+    ) -> RenderedMarqueeResult:
+        """
+        Convert a logo, wheel, marquee, or portrait poster into a pixel-perfect LED marquee
+        (`.png` static or global-palette scrolling `.gif`) for any HUB75 panel geometry (`16..512` W x H).
+        """
+        return render_marquee_file(
+            input_image=input_image,
+            output_dir=output_dir,
+            config=config,
+            stem=stem,
+            prefer_scroll_for_poster=prefer_scroll_for_poster,
         )

@@ -382,6 +382,19 @@ def _build_parser() -> argparse.ArgumentParser:
     av.add_argument("--vignette", action="store_true", default=DEFAULT_PARAMS["vignette"],
                     help="Apply edge darkening vignette.")
 
+    mq = p.add_argument_group("Pixel-Perfect LED Marquee Conversion")
+    mq.add_argument("--marquee", metavar="IMAGE_PATH", default=None,
+                    help="Convert a single logo/artwork image directly into a pixel-perfect LED marquee (.png or scrolling .gif).")
+    mq.add_argument("--marquee-out", metavar="DIR", default=".",
+                    help="Output directory for --marquee (default: current directory).")
+    mq.add_argument("--marquee-width", type=int, default=128, metavar="PX",
+                    help="Target LED panel width for --marquee (default: 128).")
+    mq.add_argument("--marquee-height", type=int, default=32, metavar="PX",
+                    help="Target LED panel height for --marquee (default: 32).")
+    mq.add_argument("--marquee-strategy", choices=["auto", "static_png", "scroll_v_gif", "scroll_h_gif"],
+                    default="auto",
+                    help="Marquee fit strategy (default: auto).")
+
     return p
 
 
@@ -398,6 +411,20 @@ if __name__ == "__main__":
         format="%(asctime)s [%(levelname)-7s] %(message)s",
         datefmt="%H:%M:%S"
     )
+
+    if args.marquee:
+        from src.engine.conversion.marquee_renderer import MarqueeRenderConfig, render_marquee_file
+        cfg = MarqueeRenderConfig(
+            width=args.marquee_width,
+            height=args.marquee_height,
+            strategy=args.marquee_strategy,
+        )
+        res = render_marquee_file(args.marquee, output_dir=args.marquee_out, config=cfg)
+        logger.info(
+            f"Marquee written: {res.output_path} ({res.width}x{res.height}, "
+            f"mode={res.mode_used}, frames={res.frame_count}, {res.file_size_bytes} B)"
+        )
+        sys.exit(0)
 
     params = {
         "mode":           args.mode,
