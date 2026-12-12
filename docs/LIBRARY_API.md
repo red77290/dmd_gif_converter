@@ -104,6 +104,17 @@ pan_assets = processor.process_image_panorama(
     export_rgb565_stream=True,
     stem="pan_tate",
 )
+
+# 5. Convert a logo, wheel, or portrait poster into a pixel-perfect LED marquee (.png or scrolling .gif)
+from dmd_gif_converter import MarqueeRenderConfig
+
+marquee = processor.process_marquee(
+    input_image=Path("system_or_game_logo.png"),
+    output_dir=Path("/tmp/dmd_out"),
+    config=MarqueeRenderConfig(width=128, height=32, strategy="auto"),
+    stem="default-seibu",
+)
+print(f"Marquee: {marquee.output_path} ({marquee.mode_used}, {marquee.file_size_bytes} B)")
 ```
 
 ### Orientation-Aware Panorama & Framing Guarantees (`v8.0.3`–`v8.0.5`)

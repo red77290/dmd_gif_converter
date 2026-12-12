@@ -101,6 +101,17 @@ pan_assets = processor.process_image_panorama(
     export_rgb565_stream=True,
     stem="pan_tate",
 )
+
+# 5. Convertir un logo, wheel ou jaquette en marquee LED pixel-perfect (.png fixe ou .gif défilant)
+from dmd_gif_converter import MarqueeRenderConfig
+
+marquee = processor.process_marquee(
+    input_image=Path("logo_systeme_ou_jeu.png"),
+    output_dir=Path("/tmp/dmd_out"),
+    config=MarqueeRenderConfig(width=128, height=32, strategy="auto"),
+    stem="default-seibu",
+)
+print(f"Marquee : {marquee.output_path} ({marquee.mode_used}, {marquee.file_size_bytes} o)")
 ```
 
 ### Garanties Panoramiques TATE/YOKO & Cadrage IA (`v8.0.3`–`v8.0.5`)
