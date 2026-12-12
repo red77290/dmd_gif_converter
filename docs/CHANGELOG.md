@@ -1,5 +1,10 @@
 # DMD GIF Converter — Changelog
 
+## [8.0.20] - 2026-12-12 (Headless Pixel-Perfect LED Marquee Renderer & CLI `--marquee` Mode)
+### Added & Improved
+- **Headless Multi-Resolution LED Marquee Conversion Engine (`marquee_renderer.py`, `api.py`, `dmd_gif_converter/__init__.py`)**: Centralizes all pixel-perfect LED marquee conversion (`16..512` W × H, YOKO & TATE) in `dmd_gif_converter` via `DmdMediaProcessor.process_marquee()`, `render_marquee_bytes()`, `render_marquee_file()`, `choose_auto_marquee_mode()`, and `is_valid_marquee_binary()` — including hard alpha decontamination onto `#000000`, dark-ink-on-transparent SVG rescue, smart edge flood-fill light-background removal, LED unsharp/saturation/contrast polish, non-interlaced `.png` export, and global-palette scrolling `.gif` export strictly reserved for genuine portrait posters (`aspect < 0.90`, or `< 1.05` for poster fallbacks) and ultra-wide ribbons (`> panel_aspect * 1.65`).
+- **CLI-First `--marquee` Mode (`cli.py`)**: Added `--marquee`, `--marquee-out`, `--marquee-width`, `--marquee-height`, and `--marquee-strategy` flags for single-command marquee conversion from any terminal.
+
 ## [8.0.19] - 2026-11-25 (Autonomous TV-Range Pillarbox, Hardware Overscan Blanking & Horizontal Camera Lock)
 ### Fixed & Improved
 - **TV-Range, Watermarked & Thin Hardware Overscan Pillarbox Detection (`analysis.py`, `analyzer.py`)**: Replaces the single-pixel `gray > 15` threshold with a 256-column luma/chroma profile (`_measure_frame_pillarbox_bounds`) and temporal geometric wall lock (`_resolve_pillarbox_margins`) evaluated before `_is_dark_frame`, cleanly stripping BT.601/BT.709 limited-range black bars (`Y=16..28`), corner-watermarked pillarboxes, and thin console hardware blanking strips (`>= 1.2%`, e.g. NES/SMS `8 px` left blanking) while protecting dark-blue/night/starfield gameplay interiors and preserving margins even when initial ROI scan has zero detections.

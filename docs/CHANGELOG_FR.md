@@ -1,5 +1,10 @@
 # DMD GIF Converter — Historique des versions (Changelog)
 
+## [V8.0.20] - 2026-12-12 (Moteur Headless de Conversion Marquee LED Pixel-Perfect & Mode CLI `--marquee`)
+### Ajouté & Amélioré
+- **Moteur Headless de Rendu Marquee LED Multi-Résolution (`marquee_renderer.py`, `api.py`, `dmd_gif_converter/__init__.py`)** : Centralise toute la conversion de marquees LED pixel-perfect (`16..512` L × H, YOKO & TATE) dans `dmd_gif_converter` via `DmdMediaProcessor.process_marquee()`, `render_marquee_bytes()`, `render_marquee_file()`, `choose_auto_marquee_mode()` et `is_valid_marquee_binary()` — incluant la décontamination alpha sur noir pur `#000000`, le rattrapage des SVG sombres sur fond transparent, le détourage intelligent des fonds clairs, le boost contraste/saturation LED, l'export `.png` non-entrelacé et l'export `.gif` défilant à palette globale réservé strictement aux vrais posters verticaux (`aspect < 0.90`, ou `< 1.05` en fallback jaquette) et bandeaux ultra-larges (`> panel_aspect * 1.65`).
+- **Mode CLI-First `--marquee` (`cli.py`)** : Ajout des options `--marquee`, `--marquee-out`, `--marquee-width`, `--marquee-height` et `--marquee-strategy` pour convertir directement un logo ou visuel en marquee LED depuis le terminal.
+
 ## [V8.0.19] - 2026-11-25 (Détection Pillarbox Plage TV, Overscan Matériel & Verrouillage Horizontal Caméra)
 ### Corrigé & Amélioré
 - **Détection Autonome des Bandes Noires Plage TV, Watermarks & Overscan Matériel Fin (`analysis.py`, `analyzer.py`)** : Remplace le seuil mono-pixel `gray > 15` par un profil colonnaire luminance/chrominance sur 256 colonnes (`_measure_frame_pillarbox_bounds`) et un verrouillage géométrique temporel (`_resolve_pillarbox_margins`) évalués avant `_is_dark_frame`, éliminant les bandes noires YUV en plage limitée (`Y=16..28`), les pillarbox avec logos de coin ainsi que les fines bandes noires d'overscan matériel (`>= 1,2 %`, ex. les `8 px` masqués à gauche sur NES/Master System) tout en protégeant les fonds sombres/nocturnes/aquatiques et en conservant le rognage même sans ROI initial.
